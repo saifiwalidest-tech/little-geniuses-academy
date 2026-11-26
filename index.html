@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية العباقرة الصغار - السنة الخامسة ابتدائي (المنهاج الجزائري)</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+
+  <!-- شريط الرأس العلوي والتحكم العام -->
+  <header class="academy-header">
+    <div class="container">
+      <div class="header-inner">
+        <!-- هوية المنصة والشعار وعلم الجزائر -->
+        <div class="brand-wrap" onclick="window.appRouter.showView('dashboard')">
+          <div class="brand-logo-icon">🎓</div>
+          <div class="brand-text-col">
+            <h1 id="txt-brand-title">أكاديمية العباقرة الصغار</h1>
+            <span class="brand-slogan" id="txt-brand-slogan">نتعلم بذكاء، نفكر بإبداع، ونتفوق بثقة</span>
+          </div>
+          <div class="algeria-flag-badge" title="الجمهورية الجزائرية الديمقراطية الشعبية">
+            <span class="flag-icon">🇩🇿</span>
+            <span class="flag-text" id="txt-algeria-tag">الجمهورية الجزائرية 🇩🇿 | المنهاج الرسمي</span>
+          </div>
+        </div>
+
+        <!-- روابط التوجيه الرئيسية -->
+        <nav class="main-nav">
+          <button class="nav-link active" id="nav-dashboard" onclick="window.appRouter.showView('dashboard')">
+            <span>🏠</span> <span id="txt-nav-home">الرئيسية</span>
+          </button>
+          <button class="nav-link" id="nav-library" onclick="window.appRouter.showView('library')">
+            <span>📖</span> <span id="txt-nav-library">المواد والدروس</span>
+          </button>
+          <button class="nav-link" id="nav-books" onclick="window.appRouter.showView('books')">
+            <span>📚</span> <span id="txt-nav-books">الكتب المدرسية</span>
+          </button>
+          <button class="nav-link" id="nav-quiz" onclick="window.appRouter.showView('quiz')">
+            <span>⏱️</span> <span id="txt-nav-quiz">بنك الاختبارات</span>
+          </button>
+          <button class="nav-link" id="nav-lab" onclick="window.appRouter.showView('lab')">
+            <span>🧠</span> <span id="txt-nav-lab">مختبر العقول</span>
+          </button>
+          <button class="nav-link" id="nav-parent" onclick="window.appRouter.showView('parent')">
+            <span>👨‍👧‍👦</span> <span id="txt-nav-parent">لوحة ولي الأمر</span>
+          </button>
+        </nav>
+
+        <!-- اختيار اللغات الأربع ومؤشرات التلميذ Mizou -->
+        <div class="header-user-stats">
+          <!-- محول اللغات الأربع (العربية، الإنجليزية، الفرنسية، الأمازيغية) -->
+          <div class="lang-selector-wrap" title="تغيير لغة المنصة">
+            <span class="lang-globe-icon">🌐</span>
+            <select id="lang-switcher-select" class="lang-select" onchange="window.appRouter.changeLanguage(this.value)">
+              <option value="ar">🇩🇿 العربية</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="ber">🇩🇿 ⵜⴰⵎⴰⵣⵉⵖⵜ</option>
+            </select>
+          </div>
+
+          <div class="stat-chip stat-chip-pts" title="مجموع النقاط">
+            <span>⭐</span>
+            <span id="header-points-val">0</span>
+          </div>
+
+          <div class="stat-chip stat-chip-streak" title="أيام التعلم المتتالية">
+            <span>🔥</span>
+            <span id="header-streak-val">1 يوم</span>
+          </div>
+
+          <!-- شارة التلميذ والمبدع Mizou -->
+          <div class="user-profile-badge" onclick="window.appRouter.openAvatarPicker()" title="ملف المبدع Mizou">
+            <div class="user-avatar-mini" id="header-avatar">
+              <img src="assets/mizou.jpg" alt="Mizou" class="avatar-mini-img" />
+            </div>
+            <div class="user-meta-mini">
+              <span class="user-name-mini" id="header-student-name">Mizou</span>
+              <span class="user-rank-mini" id="header-rank-badge">رمز الابتكار 🌟</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مساحة العرض الرئيسية المتغيرة -->
+  <main class="main-content-area">
+    <div class="container">
+      
+      <!-- 1. واجهة لوحة التحكم الرئيسية للتلميذ -->
+      <section class="view-container active-view" id="view-dashboard">
+        <div id="dashboard-content">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <!-- 2. واجهة المكتبة التعليمية الذكية وفهرس المواد -->
+      <section class="view-container" id="view-library">
+        <div id="library-content">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <!-- 3. واجهة رف الكتب المدرسية الرسمية الكاملة (PDF Viewer) -->
+      <section class="view-container" id="view-books">
+        <div id="books-content">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <!-- 4. واجهة الدرس التفاعلي والشرح -->
+      <section class="view-container" id="view-lesson">
+        <div id="lesson-content">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <!-- 5. واجهة نظام الأسئلة والاختبارات التفاعلية والعداد التنازلي -->
+      <section class="view-container" id="view-quiz">
+        <div class="quiz-view-wrapper">
+          <div class="quiz-top-status-bar">
+            <button class="btn btn-secondary btn-sm" onclick="window.appRouter.showView('dashboard')">
+              ⬅ إنهاء والعودة للرئيسية
+            </button>
+            <div class="quiz-counter-badge">
+              السؤال <span id="quiz-current-num">1</span> من <span id="quiz-total-num">10</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div id="quiz-question-container">
+            <!-- Dynamically populated by quiz.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. واجهة مختبر العقول المبدعة وتنمية الذكاء -->
+      <section class="view-container" id="view-lab">
+        <div id="lab-view-content">
+          <!-- Dynamically populated by lab.js -->
+        </div>
+      </section>
+
+      <!-- 7. واجهة لوحة تحكم ولي الأمر -->
+      <section class="view-container" id="view-parent">
+        <div id="parent-view-content">
+          <!-- Dynamically populated by parent.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- المعلم الذكي العائم («الأستاذ نبيه») -->
+  <button class="floating-teacher-btn" id="btn-floating-teacher" onclick="window.smartTeacher.toggle()">
+    <span class="floating-avatar">👨‍🏫</span>
+    <span class="floating-label">الأستاذ نبيه (اسألني)</span>
+  </button>
+
+  <!-- نافذة المعلم الذكي («الأستاذ نبيه») -->
+  <div class="teacher-drawer" id="teacher-drawer">
+    <div class="teacher-drawer-header">
+      <div class="teacher-header-info">
+        <span class="teacher-header-avatar">👨‍🏫</span>
+        <div>
+          <div class="teacher-header-name">الأستاذ نبيه</div>
+          <div class="teacher-header-sub">معلمك ومستشارك الذكي للسنة الخامسة</div>
+        </div>
+      </div>
+      <div class="teacher-header-actions" style="display: flex; gap: 8px; align-items: center;">
+        <button class="btn-teacher-settings" onclick="window.smartTeacher.configureApiKeyPrompt()" title="إعداد مفتاح الذكاء الاصطناعي Gemini">⚙️</button>
+        <button class="btn-close-drawer" onclick="window.smartTeacher.toggle()">✕</button>
+      </div>
+    </div>
+
+    <div class="teacher-messages-list" id="teacher-messages-list">
+      <!-- Chat bubbles -->
+    </div>
+
+    <div class="teacher-drawer-input-row">
+      <input type="text" id="teacher-input" class="teacher-input" placeholder="اكتب سؤالك هنا للأستاذ نبيه..." onkeydown="if(event.key==='Enter') window.smartTeacher.handleUserQuestion()" />
+      <button class="btn-teacher-send" onclick="window.smartTeacher.handleUserQuestion()">إرسال 🚀</button>
+    </div>
+  </div>
+
+  <!-- نافذة قارئ الكتب المدرسية المنبثقة (PDF Reader Modal) -->
+  <div class="book-reader-modal" id="book-reader-modal" style="display: none;">
+    <div class="reader-modal-overlay" onclick="window.appRouter.closeBookReader()"></div>
+    <div class="reader-modal-dialog">
+      <div class="reader-modal-header">
+        <div class="reader-book-info">
+          <span class="reader-icon" id="reader-book-icon">📖</span>
+          <div>
+            <h3 class="reader-title" id="reader-book-title">عنوان الكتاب</h3>
+            <span class="reader-meta" id="reader-book-meta">الجمهورية الجزائرية - وزارة التربية الوطنية</span>
+          </div>
+        </div>
+        <div class="reader-modal-actions">
+          <a href="#" id="reader-btn-newtab" target="_blank" class="btn btn-outline btn-sm">
+            ↗ فتح في نافذة كاملة
+          </a>
+          <a href="#" id="reader-btn-download" download class="btn btn-primary btn-sm">
+            📥 تحميل PDF
+          </a>
+          <button class="btn-close-reader" onclick="window.appRouter.closeBookReader()" title="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="reader-modal-body">
+        <iframe id="reader-modal-iframe" src="" frameborder="0" width="100%" height="100%"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية قصاصات الاحتفال (Confetti) -->
+  <div class="confetti-container" id="confetti-container"></div>
+
+  <!-- تذييل المنصة -->
+  <footer class="academy-footer">
+    <div class="container footer-inner">
+      <p><strong>أكاديمية العباقرة الصغار</strong> © 2026 - منصة تعليمية تفاعلية لتلاميذ السنة الخامسة ابتدائي وفق المنهاج الجزائري الرسمي (الجيل الثاني).</p>
+      <p>«نتعلم بذكاء، نفكر بإبداع، ونتفوق بثقة» | تاريخ اليوم: <span id="current-date-display"></span></p>
+    </div>
+  </footer>
+
+  <!-- ملفات اللغات والبيانات والنصوص والمنهاج -->
+  <script src="js/data/translations.js"></script>
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/quizzes.js"></script>
+  <script src="js/data/lab-puzzles.js"></script>
+
+  <!-- وحدات النظام والمحركات التفاعلية -->
+  <script src="js/modules/audio.js"></script>
+  <script src="js/modules/state.js"></script>
+  <script src="js/modules/timer.js"></script>
+  <script src="js/modules/quiz.js"></script>
+  <script src="js/modules/teacher.js"></script>
+  <script src="js/modules/parent.js"></script>
+  <script src="js/modules/lab.js"></script>
+
+  <!-- منسق التطبيق والتهيئة -->
+  <script src="js/app.js"></script>
+</body>
+</html>
