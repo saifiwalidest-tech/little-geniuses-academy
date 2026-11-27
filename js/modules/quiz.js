@@ -115,19 +115,32 @@ class QuizEngine {
             ` : ''}
           </div>
 
-          <!-- بطاقة الترجمة الذكية للعربية للإنجليزية والفرنسية -->
+          <!-- بطاقة الترجمة العربية والنطق بالحروف العربية -->
           ${isForeignLang ? `
             <div class="translation-box ${this.showTranslation ? '' : 'hidden'}" id="quiz-translation-box">
               <div class="translation-header">
-                <span class="translation-tag">الترجمة العربية للذكاء التعليمي</span>
+                <span class="translation-tag">🌐 الترجمة العربية والنطق الصوتي</span>
               </div>
-              <p class="translation-arabic-text">${q.questionAr || 'سؤال تعليمي مترجم'}</p>
+              <p class="translation-arabic-text"><strong>المعنى بالعربية:</strong> ${q.questionAr || 'سؤال تعليمي مترجم'}</p>
+              ${q.pronunciationAr ? `
+                <p class="pronunciation-ar-line">
+                  <span class="pronunciation-ar-badge">🗣️ النطق بالحروف العربية:</span>
+                  <span class="pronunciation-ar-text">«${q.pronunciationAr}»</span>
+                </p>
+              ` : ''}
               ${q.glossary && q.glossary.length > 0 ? `
                 <div class="glossary-chips">
-                  <span class="glossary-title">مفردات هامة:</span>
-                  ${q.glossary.map(g => `
-                    <span class="chip-word"><strong>${g.word}</strong>: ${g.meaning}</span>
-                  `).join('')}
+                  <span class="glossary-title">مفردات هامة (انقر 🔊 للاستماع):</span>
+                  ${q.glossary.map(g => {
+                    const encWord = encodeURIComponent(g.word);
+                    const encPron = encodeURIComponent(g.pronunciationAr || g.word);
+                    return `
+                    <span class="chip-word">
+                      <strong>${g.word}</strong>: ${g.meaning}
+                      ${g.pronunciationAr ? `<em class="chip-pron">(${g.pronunciationAr})</em>` : ''}
+                      <button type="button" class="btn-speak-mini" title="استمع لنطق الكلمة" onclick="event.stopPropagation(); window.quizEngine.speakSmart('${encWord}', '${q.lang}', '${encPron}')">🔊</button>
+                    </span>`;
+                  }).join('')}
                 </div>
               ` : ''}
             </div>
@@ -240,17 +253,27 @@ class QuizEngine {
       case "fill_blank":
         return `
           <div class="options-grid">
-            ${q.options.map((opt, idx) => `
+            ${q.options.map((opt, idx) => {
+              const encText = encodeURIComponent(opt.text);
+              const encPron = encodeURIComponent(opt.pronunciationAr || opt.text);
+              return `
               <div class="option-card" id="opt-card-${opt.id}" onclick="window.quizEngine.selectOption('${opt.id}')">
                 <div class="option-indicator">${String.fromCharCode(65 + idx)}</div>
                 <div class="option-content">
-                  <div class="option-primary-text" dir="${q.lang ? 'ltr' : 'rtl'}">${opt.text}</div>
+                  <div class="option-primary-row">
+                    <div class="option-primary-text" dir="${q.lang ? 'ltr' : 'rtl'}">${opt.text}</div>
+                    ${q.lang ? `<button type="button" class="btn-speak-mini" title="استمع للنطق الآلي" onclick="event.stopPropagation(); window.quizEngine.speakSmart('${encText}', '${q.lang}', '${encPron}')">🔊</button>` : ''}
+                  </div>
                   ${opt.textAr && this.showTranslation ? `
-                    <div class="option-translation-text" dir="rtl">${opt.textAr}</div>
+                    <div class="option-translation-text" dir="rtl">📖 ${opt.textAr}</div>
+                  ` : ''}
+                  ${opt.pronunciationAr && this.showTranslation ? `
+                    <div class="option-pronunciation-ar" dir="rtl">🗣️ النطق: «${opt.pronunciationAr}»</div>
                   ` : ''}
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `;
 
@@ -285,28 +308,51 @@ class QuizEngine {
         `;
 
       case "matching":
-        // Matching columns
-        const leftItems = q.pairs.map(p => p.left);
-        // Shuffle right items so they are not directly aligned
-        const rightItems = [...q.pairs.map(p => p.right)].sort(() => 0.5 - Math.random());
+        // Matching columns with Arabic translation, pronunciation & audio
+        const leftItems = q.pairs.map(p => ({ text: p.left, ar: p.leftAr, pron: p.leftPronAr }));
+        const rightItems = [...q.pairs.map(p => ({ text: p.right, ar: p.rightAr, pron: p.rightPronAr }))].sort(() => 0.5 - Math.random());
         return `
           <div class="matching-container">
             <div class="matching-instruction">انقر على عنصر من العمود الأيمن ثم انقر على ما يناسبه من العمود الأيسر:</div>
             <div class="matching-columns">
               <div class="matching-col left-col">
-                ${leftItems.map(item => `
-                  <div class="match-item match-left" id="match-l-${this.hashStr(item)}" onclick="window.quizEngine.selectLeftMatch('${item}')">
-                    ${item}
-                    <span class="match-target-tag" id="tag-l-${this.hashStr(item)}"></span>
-                  </div>
-                `).join('')}
+                ${leftItems.map(item => {
+                  const encT = encodeURIComponent(item.text);
+                  const encP = encodeURIComponent(item.pron || item.text);
+                  return `
+                  <div class="match-item match-left" id="match-l-${this.hashStr(item.text)}" onclick="window.quizEngine.selectLeftMatch('${item.text.replace(/'/g, "\\'")}')">
+                    <div class="match-item-top">
+                      <span>${item.text}</span>
+                      ${q.lang ? `<button type="button" class="btn-speak-mini" title="استمع للنطق" onclick="event.stopPropagation(); window.quizEngine.speakSmart('${encT}', '${q.lang}', '${encP}')">🔊</button>` : ''}
+                    </div>
+                    ${(item.ar || item.pron) && this.showTranslation ? `
+                      <div class="match-sub-info" dir="rtl">
+                        ${item.ar ? `<span>📖 ${item.ar}</span>` : ''}
+                        ${item.pron ? `<span>🗣️ «${item.pron}»</span>` : ''}
+                      </div>
+                    ` : ''}
+                    <span class="match-target-tag" id="tag-l-${this.hashStr(item.text)}"></span>
+                  </div>`;
+                }).join('')}
               </div>
               <div class="matching-col right-col">
-                ${rightItems.map(item => `
-                  <div class="match-item match-right" id="match-r-${this.hashStr(item)}" onclick="window.quizEngine.selectRightMatch('${item}')">
-                    ${item}
-                  </div>
-                `).join('')}
+                ${rightItems.map(item => {
+                  const encT = encodeURIComponent(item.text);
+                  const encP = encodeURIComponent(item.pron || item.text);
+                  return `
+                  <div class="match-item match-right" id="match-r-${this.hashStr(item.text)}" onclick="window.quizEngine.selectRightMatch('${item.text.replace(/'/g, "\\'")}')">
+                    <div class="match-item-top">
+                      <span>${item.text}</span>
+                      ${q.lang ? `<button type="button" class="btn-speak-mini" title="استمع للنطق" onclick="event.stopPropagation(); window.quizEngine.speakSmart('${encT}', '${q.lang}', '${encP}')">🔊</button>` : ''}
+                    </div>
+                    ${(item.ar || item.pron) && this.showTranslation ? `
+                      <div class="match-sub-info" dir="rtl">
+                        ${item.ar ? `<span>📖 ${item.ar}</span>` : ''}
+                        ${item.pron ? `<span>🗣️ «${item.pron}»</span>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>`;
+                }).join('')}
               </div>
             </div>
           </div>
@@ -569,19 +615,34 @@ class QuizEngine {
     if (box) {
       box.classList.toggle('hidden', !this.showTranslation);
     }
-    // Re-render options translations
-    document.querySelectorAll('.option-translation-text').forEach(el => {
+    document.querySelectorAll('.option-translation-text, .option-pronunciation-ar, .match-sub-info').forEach(el => {
       el.style.display = this.showTranslation ? 'block' : 'none';
     });
   }
 
+  speakSmart(encodedText, lang, encodedArabicPron = '') {
+    if (!window.soundCtrl) return;
+    let text = decodeURIComponent(encodedText || '');
+    const arabicPron = decodeURIComponent(encodedArabicPron || '');
+
+    // تنظيف الفراغات والرموز قبل النطق الآلي
+    text = text.replace(/___+/g, ' ').replace(/[«»""()]/g, ' ').trim();
+
+    if (lang === 'ber') {
+      // المتصفحات لا تدعم نطق تيفيناغ مباشرة، لذا ننطق النص الصوتي العربي الواضح
+      const speakable = (arabicPron || text).replace(/[«»""()]/g, ' ').trim();
+      window.soundCtrl.speak(speakable, 'ar-SA');
+    } else {
+      window.soundCtrl.speak(text, lang || 'en-US');
+    }
+  }
+
   pronounceQuestion() {
     if (!this.currentQuestion) return;
-    const text = this.currentQuestion.question;
+    const encText = encodeURIComponent(this.currentQuestion.question || '');
+    const encPron = encodeURIComponent(this.currentQuestion.pronunciationAr || '');
     const lang = this.currentQuestion.lang || 'en-US';
-    if (window.soundCtrl) {
-      window.soundCtrl.speak(text, lang);
-    }
+    this.speakSmart(encText, lang, encPron);
   }
 
   getCorrectAnswerDisplay(q) {

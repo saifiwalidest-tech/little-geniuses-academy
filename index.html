@@ -45,7 +45,7 @@
             <span>🧠</span> <span id="txt-nav-lab">مختبر العقول</span>
           </button>
           <button class="nav-link" id="nav-agents" onclick="window.appRouter.showView('agents')">
-            <span>🤖</span> <span id="txt-nav-agents">الوكلاء الأذكياء</span>
+            <span>✨</span> <span id="txt-nav-agents">طرق الفهم الذكية</span>
           </button>
           <button class="nav-link" id="nav-parent" onclick="window.appRouter.showView('parent')">
             <span>👨‍👧‍👦</span> <span id="txt-nav-parent">لوحة ولي الأمر</span>
@@ -193,12 +193,12 @@
       <!-- Chat bubbles -->
     </div>
 
-    <!-- أدوات الوكلاء الأربعة داخل drawer الأستاذ -->
+    <!-- أدوات الفهم التفاعلي داخل نافذة الأستاذ -->
     <div class="teacher-agents-toolbar" id="teacher-agents-toolbar">
-      <div class="agents-toolbar-label">🤖 وكلاء التعلم الذكي:</div>
+      <div class="agents-toolbar-label">✨ طرق شرح إضافية:</div>
       <div class="agents-toolbar-btns">
         <button class="btn-agent-toolbar btn-storyteller-toolbar" id="btn-agent-story"
-          title="وكيل القصص: يشرح لك بقصة بسيطة"
+          title="يشرح لك المفهوم بقصة بسيطة"
           onclick="window.AgentsController.triggerStoryteller()">
           📖 قصة بسيطة
         </button>
@@ -208,7 +208,7 @@
           🤔 المعلم الصبور
         </button>
         <button class="btn-agent-toolbar btn-visual-toolbar" id="btn-agent-visual"
-          title="وكيل البصري: يرسم لك شرحاً توضيحياً"
+          title="يرسم لك شرحاً توضيحياً"
           onclick="window.AgentsController.triggerVisual()">
           🎨 شرح بصري
         </button>
@@ -220,10 +220,10 @@
       </div>
     </div>
 
-    <!-- منطقة عرض ردود الوكلاء -->
+    <!-- منطقة عرض الشرح التفاعلي -->
     <div class="agent-output-area" id="agent-output-area" style="display:none;">
       <div class="agent-output-header">
-        <span id="agent-output-label">نتيجة الوكيل</span>
+        <span id="agent-output-label">الشرح التفاعلي</span>
         <button class="btn-close-agent-output" onclick="document.getElementById('agent-output-area').style.display='none'">✕</button>
       </div>
       <div id="agent-output-content"></div>
@@ -272,7 +272,7 @@
   <!-- تذييل المنصة -->
   <footer class="academy-footer">
     <div class="container footer-inner">
-      <p><strong>أكاديمية العباقرة الصغار</strong> © 2026 - منصة تعليمية تفاعلية لتلاميذ السنة الخامسة ابتدائي وفق المنهاج الجزائري الرسمي (الجيل الثاني).</p>
+      <p><strong>أكاديمية العباقرة الصغار</strong> © 2026 - جميع الحقوق محفوظة للمؤلف: <strong>saifimoatezbillahbiskra</strong> | منصة تعليمية تفاعلية لتلاميذ السنة الخامسة ابتدائي وفق المنهاج الجزائري الرسمي (الجيل الثاني).</p>
       <p>«نتعلم بذكاء، نفكر بإبداع، ونتفوق بثقة» | تاريخ اليوم: <span id="current-date-display"></span></p>
     </div>
   </footer>

@@ -305,18 +305,19 @@ window.ACADEMY_QUIZZES = [
     lang: "fr-FR",
     question: "Dans la phrase : « La petite gazelle est rapide », quelle est la fonction du mot « rapide » ?",
     questionAr: "في الجملة: «الغزالة الصغيرة سريعة»، ما هي الوظيفة النحوية لكلمة «سريعة (rapide)»؟",
+    pronunciationAr: "دون لا فراز: «لا بُتيت غازيل إي رابيد»، كيل إي لا فونكسيون دو مو «رابيد»؟",
     options: [
-      { id: "opt1", text: "Adjectif qualificatif attribut", textAr: "صفة خبرية (Attribut - تفصل بينها وبين الاسم أداة ربط أو فعل كينونة)" },
-      { id: "opt2", text: "Adjectif qualificatif épithète", textAr: "صفة تابعة مباشرة (Épithète)" },
-      { id: "opt3", text: "Complément d'objet direct (COD)", textAr: "مفعول به مباشر" },
-      { id: "opt4", text: "Verbe du premier groupe", textAr: "فعل من المجموعة الأولى" }
+      { id: "opt1", text: "Adjectif qualificatif attribut", textAr: "صفة خبرية (تفصل بينها وبين الاسم أداة ربط أو فعل كينونة)", pronunciationAr: "أدجيكتيف كاليفيكاتيف أتريبو" },
+      { id: "opt2", text: "Adjectif qualificatif épithète", textAr: "صفة تابعة مباشرة", pronunciationAr: "أدجيكتيف كاليفيكاتيف إيبيتيت" },
+      { id: "opt3", text: "Complément d'objet direct (COD)", textAr: "مفعول به مباشر", pronunciationAr: "كومبليمون دوبجي ديريكت" },
+      { id: "opt4", text: "Verbe du premier groupe", textAr: "فعل من المجموعة الأولى", pronunciationAr: "فيرب دو برومييه غروب" }
     ],
     correctAnswer: "opt1",
     glossary: [
-      { word: "gazelle", meaning: "غزالة" },
-      { word: "rapide", meaning: "سريع / سريعة" },
-      { word: "est", meaning: "فعل الكينونة être" },
-      { word: "attribut", meaning: "صفة مسندة ترتبط بالفاعل عبر فعل حالة" }
+      { word: "gazelle", meaning: "غزالة", pronunciationAr: "غازيل" },
+      { word: "rapide", meaning: "سريع / سريعة", pronunciationAr: "رابيد" },
+      { word: "est", meaning: "يكون (فعل الكينونة)", pronunciationAr: "إي" },
+      { word: "attribut", meaning: "صفة مسندة ترتبط بالفاعل عبر فعل حالة", pronunciationAr: "أتريبو" }
     ],
     hint: "Regarde bien : il y a le verbe « est » (verbe être) entre le sujet et l'adjectif ! / انظر جيداً: يوجد فعل الكينونة «est» قبل الصفة!",
     explanation: "« rapide » est un adjectif attribut car il est séparé du sujet « La petite gazelle » par le verbe d'état « est » (verbe être). En revanche, « petite » est un adjectif épithète. / «rapide» هي صفة مسندة (attribut) لأنها مفصولة عن الفاعل بفعل الكينونة (est). بينما «petite» هي صفة ملاصقة (épithète)."
@@ -331,17 +332,18 @@ window.ACADEMY_QUIZZES = [
     lang: "fr-FR",
     question: "Conjugue le verbe « finir » au présent avec le pronom « Nous » :",
     questionAr: "صرّف الفعل «finir (أنهى)» في زمن الحاضر مع الضمير «نحن (Nous)»:",
+    pronunciationAr: "كونجوغي لو فيرب «فينير» أو بريزون أفيك لو برونوم «نو»:",
     options: [
-      { id: "opt1", text: "Nous finissons nos devoirs", textAr: "نحن ننهي واجباتنا (finissons)" },
-      { id: "opt2", text: "Nous finisons nos devoirs", textAr: "نحن ننهي واجباتنا (finisons بصوت s واحد - خطأ)" },
-      { id: "opt3", text: "Nous finissez nos devoirs", textAr: "أنتم تنهون (finissez)" },
-      { id: "opt4", text: "Nous finis nos devoirs", textAr: "أنا أنهي (finis)" }
+      { id: "opt1", text: "Nous finissons nos devoirs", textAr: "نحن ننهي واجباتنا", pronunciationAr: "نو فينيسون نو دوفوار" },
+      { id: "opt2", text: "Nous finisons nos devoirs", textAr: "نحن ننهي واجباتنا (بصوت s واحد - خطأ)", pronunciationAr: "نو فينيزون نو دوفوار" },
+      { id: "opt3", text: "Nous finissez nos devoirs", textAr: "أنتم تنهون واجباتكم", pronunciationAr: "نو فينيسي نو دوفوار" },
+      { id: "opt4", text: "Nous finis nos devoirs", textAr: "نحن أنهي (تصريف خاطئ)", pronunciationAr: "نو فيني نو دوفوار" }
     ],
     correctAnswer: "opt1",
     glossary: [
-      { word: "finir", meaning: "يُنهي (فعل من المجموعة الثانية)" },
-      { word: "devoirs", meaning: "واجبات مدرسية" },
-      { word: "nous", meaning: "نحن" }
+      { word: "finir", meaning: "يُنهي (فعل من المجموعة الثانية)", pronunciationAr: "فينير" },
+      { word: "devoirs", meaning: "واجبات مدرسية", pronunciationAr: "دوفوار" },
+      { word: "nous", meaning: "نحن", pronunciationAr: "نو" }
     ],
     hint: "Les verbes du 2ème groupe prennent « -issons » avec la 1ère personne du pluriel ! / أفعال المجموعة الثانية تأخذ اللاحقة «issons» مع ضمير الجمع الأول نحن!",
     explanation: "Pour les verbes du deuxième groupe au présent : je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. Avec « Nous », la terminaison correcte est « -issons » avec deux 's'. / مع الضمير «Nous» في المجموعة الثانية، تكون النهاية دائماً «-issons» بـ s مضاعفة لمنع نطقها 'z'."
@@ -356,16 +358,17 @@ window.ACADEMY_QUIZZES = [
     lang: "fr-FR",
     question: "Dans la phrase : « Les filles sont arrivées à l'école », le participe passé « arrivées » s'accorde avec le sujet.",
     questionAr: "في الجملة: «وصلت الفتيات إلى المدرسة»، اسم المفعول «arrivées» يطابق الفاعل في التأنيث والجمع.",
+    pronunciationAr: "دون لا فراز: «لي فيّ سون أريفي أ ليكول»، لو بارتيسيب باسي «أريفي» ساكورد أفيك لو سوجي.",
     options: [
-      { id: "true", text: "Vrai (صحيح ✅)", textAr: "صحيح ✅" },
-      { id: "false", text: "Faux (خطأ ❌)", textAr: "خطأ ❌" }
+      { id: "true", text: "Vrai (صحيح ✅)", textAr: "صحيح ✅", pronunciationAr: "فري" },
+      { id: "false", text: "Faux (خطأ ❌)", textAr: "خطأ ❌", pronunciationAr: "فو" }
     ],
     correctAnswer: "true",
     glossary: [
-      { word: "filles", meaning: "بنات / فتيات" },
-      { word: "arrivées", meaning: "وصلن (اسم مفعول)" },
-      { word: "école", meaning: "مدرسة" },
-      { word: "accord", meaning: "تطابق نحوي في الجنس والعدد" }
+      { word: "filles", meaning: "بنات / فتيات", pronunciationAr: "فيّ" },
+      { word: "arrivées", meaning: "وصلن (اسم مفعول)", pronunciationAr: "أريفي" },
+      { word: "école", meaning: "مدرسة", pronunciationAr: "إيكول" },
+      { word: "accord", meaning: "تطابق نحوي في الجنس والعدد", pronunciationAr: "أكور" }
     ],
     hint: "Avec l'auxiliaire ÊTRE, le participe passé s'accorde toujours en genre et en nombre avec le sujet ! / مع الفعل المساعد ÊTRE، يطابق اسم المفعول الفاعل دائماً!",
     explanation: "Vrai ! Avec l'auxiliaire « être », le participe passé s'accorde en genre (féminin ➡ 'e') et en nombre (pluriel ➡ 's') avec le sujet « Les filles » (féminin pluriel), d'où « arrivées ». / صحيح! لأن الفعل المساعد هو être، واسم المفعول يأخذ 'e' التأنيث و 's' الجمع لمطابقة الفاعل (Les filles)."
@@ -382,18 +385,19 @@ window.ACADEMY_QUIZZES = [
     lang: "en-US",
     question: "Complete the sentence: 'My uncle works at the hospital. He is ___ doctor, and his wife is ___ architect.'",
     questionAr: "أكمل الجملة: 'يعمل عمي في المستشفى. هو ___ طبيب، وزوجته ___ مهندسة معمارية.'",
+    pronunciationAr: "كومبليت ذا سنتنس: ماي أنكل ووركس آت ذا هوسبيتال. هي إز ... دكتور، أند هيز وايف إز ... آركيتكت.",
     options: [
-      { id: "opt1", text: "a / an", textAr: "a (قبل doctor) / و an (قبل architect)" },
-      { id: "opt2", text: "an / a", textAr: "an / a (خطأ في ترتيب حروف العلة)" },
-      { id: "opt3", text: "a / a", textAr: "a / a" },
-      { id: "opt4", text: "an / an", textAr: "an / an" }
+      { id: "opt1", text: "a / an", textAr: "أداة النكرة a (قبل doctor) / و an (قبل architect)", pronunciationAr: "أَ / أن" },
+      { id: "opt2", text: "an / a", textAr: "an / a (ترتيب غير صحيح)", pronunciationAr: "أن / أَ" },
+      { id: "opt3", text: "a / a", textAr: "a / a", pronunciationAr: "أَ / أَ" },
+      { id: "opt4", text: "an / an", textAr: "an / an", pronunciationAr: "أن / أن" }
     ],
     correctAnswer: "opt1",
     glossary: [
-      { word: "hospital", meaning: "مستشفى" },
-      { word: "doctor", meaning: "طبيب (يبدأ بحرف ساكن d)" },
-      { word: "architect", meaning: "مهندس معماري (يبدأ بحرف علة a)" },
-      { word: "uncle", meaning: "عم أو خال" }
+      { word: "hospital", meaning: "مستشفى", pronunciationAr: "هوسبيتال" },
+      { word: "doctor", meaning: "طبيب (يبدأ بحرف ساكن d)", pronunciationAr: "دكتور" },
+      { word: "architect", meaning: "مهندس معماري (يبدأ بحرف علة a)", pronunciationAr: "آركيتكت" },
+      { word: "uncle", meaning: "عم أو خال", pronunciationAr: "أنكل" }
     ],
     hint: "Use 'a' before consonant sounds (d, t, b...), and 'an' before vowels (a, e, i, o, u)! / استخدم 'a' قبل الحروف الساكنة و 'an' قبل حروف العلة!",
     explanation: "'doctor' starts with a consonant 'd' so we use 'a doctor'. 'architect' starts with a vowel sound 'a' so we use 'an architect'. Correct answer is 'a / an'. / كلمة doctor تبدأ بحرف ساكن d لذلك تأخذ 'a'، وكلمة architect تبدأ بحرف علة a لذلك تأخذ 'an'."
@@ -408,17 +412,18 @@ window.ACADEMY_QUIZZES = [
     lang: "en-US",
     question: "What is the meaning of: 'Go straight ahead and turn left at the corner'?",
     questionAr: "ما معنى العبارة: 'Go straight ahead and turn left at the corner'؟",
+    pronunciationAr: "وات إز ذا مينينغ أوف: غو سترايت أهيد أند تيرن ليفت آت ذا كورنر؟",
     options: [
-      { id: "opt1", text: "سِرْ إلى الأمام مباشرة ثم انعطف يساراً عند الزاوية", textAr: "سِرْ إلى الأمام مباشرة ثم انعطف يساراً عند الزاوية" },
-      { id: "opt2", text: "انعطف يميناً ثم ارجع إلى الخلف", textAr: "انعطف يميناً ثم ارجع إلى الخلف" },
-      { id: "opt3", text: "توقف في مكانك وانتظر الحافلة", textAr: "توقف في مكانك وانتظر الحافلة" },
-      { id: "opt4", text: "اعبر الشارع بحذر واذهب إلى اليمين", textAr: "اعبر الشارع بحذر واذهب إلى اليمين" }
+      { id: "opt1", text: "سِرْ إلى الأمام مباشرة ثم انعطف يساراً عند الزاوية", textAr: "الترجمة الصحيحة للعبارة", pronunciationAr: "غو سترايت أهيد أند تيرن ليفت آت ذا كورنر" },
+      { id: "opt2", text: "انعطف يميناً ثم ارجع إلى الخلف", textAr: "انعطف يميناً ثم ارجع إلى الخلف", pronunciationAr: "تيرن رايت ذين غو باك" },
+      { id: "opt3", text: "توقف في مكانك وانتظر الحافلة", textAr: "توقف في مكانك وانتظر الحافلة", pronunciationAr: "ستوب آند ويت فور ذا باص" },
+      { id: "opt4", text: "اعبر الشارع بحذر واذهب إلى اليمين", textAr: "اعبر الشارع بحذر واذهب إلى اليمين", pronunciationAr: "كروس ذا ستريت أند غو رايت" }
     ],
     correctAnswer: "opt1",
     glossary: [
-      { word: "straight ahead", meaning: "إلى الأمام مباشرة" },
-      { word: "turn left", meaning: "انعطف يساراً" },
-      { word: "corner", meaning: "الزاوية أو المنعطف" }
+      { word: "straight ahead", meaning: "إلى الأمام مباشرة", pronunciationAr: "سترايت أهيد" },
+      { word: "turn left", meaning: "انعطف يساراً", pronunciationAr: "تيرن ليفت" },
+      { word: "corner", meaning: "الزاوية أو المنعطف", pronunciationAr: "كورنر" }
     ],
     hint: "'straight' means للأمام, and 'left' means يسار (عكس right يمين).",
     explanation: "'Go straight ahead' تعني امشِ للأمام مباشرة، و 'turn left' تعني انعطف إلى اليسار، و 'at the corner' عند الزاوية."
@@ -433,18 +438,19 @@ window.ACADEMY_QUIZZES = [
     lang: "en-US",
     question: "Match each profession with its primary duty or workplace:",
     questionAr: "اربط كل مهنة بمكان عملها أو مهمتها الأساسية:",
+    pronunciationAr: "ماتش إيتش بروفيشن ويذ إتس برايمري ديوتي أور ووركبليس:",
     pairs: [
-      { left: "Firefighter", right: "Puts out fires and rescues people" },
-      { left: "Teacher", right: "Educates pupils in the classroom" },
-      { left: "Farmer", right: "Grows crops and raises animals" },
-      { left: "Pilot", right: "Flies aeroplanes across countries" }
+      { left: "Firefighter", leftAr: "رجل الإطفاء", leftPronAr: "فايرفايتر", right: "Puts out fires and rescues people", rightAr: "يخمد الحرائق وينقذ الناس", rightPronAr: "بوتس آوت فايرز أند ريسكيوز بيبول" },
+      { left: "Teacher", leftAr: "المعلم", leftPronAr: "تيتشر", right: "Educates pupils in the classroom", rightAr: "يعلّم التلاميذ في القسم", rightPronAr: "إديوكيتس بيوبلز إن ذا كلاس روم" },
+      { left: "Farmer", leftAr: "الفلاح", leftPronAr: "فارمر", right: "Grows crops and raises animals", rightAr: "يزرع المحاصيل ويربي الحيوانات", rightPronAr: "غروز كروبس أند ريزز أنيمالز" },
+      { left: "Pilot", leftAr: "الطيار", leftPronAr: "بايلوت", right: "Flies aeroplanes across countries", rightAr: "يقود الطائرات عبر البلدان", rightPronAr: "فلايز إيروبلينز أكروس كانتريز" }
     ],
     glossary: [
-      { word: "Firefighter", meaning: "رجل الإطفاء" },
-      { word: "Puts out fires", meaning: "يخمد الحرائق" },
-      { word: "Pupils", meaning: "التلاميذ" },
-      { word: "Grows crops", meaning: "يزرع المحاصيل" },
-      { word: "Pilot", meaning: "طيار" }
+      { word: "Firefighter", meaning: "رجل الإطفاء", pronunciationAr: "فايرفايتر" },
+      { word: "Puts out fires", meaning: "يخمد الحرائق", pronunciationAr: "بوتس آوت فايرز" },
+      { word: "Pupils", meaning: "التلاميذ", pronunciationAr: "بيوبلز" },
+      { word: "Grows crops", meaning: "يزرع المحاصيل", pronunciationAr: "غروز كروبس" },
+      { word: "Pilot", meaning: "طيار", pronunciationAr: "بايلوت" }
     ],
     hint: "Fire = نار، Classroom = قسم دراسي، Crops = محاصيل، Aeroplane = طائرة.",
     explanation: "Firefighter puts out fires (الإطفائي يطفئ الحرائق). Teacher educates pupils (المعلم يعلم التلاميذ). Farmer grows crops (الفلاح يزرع المحاصيل). Pilot flies planes (الطيار يقود الطائرات)."
@@ -461,18 +467,19 @@ window.ACADEMY_QUIZZES = [
     lang: "ber",
     question: "D acu i d anamek n wawal « ⴰⵣⵓⵍ » (Azul) s tutlayt taɛrabt ?",
     questionAr: "ما هو المعنى الدقيق لكلمة التحية الأمازيغية « ⴰⵣⵓⵍ » (Azul) باللغة العربية؟",
+    pronunciationAr: "دَ اشو إي دْ أناميك نْ واوال «أزول» سْ توتلايت تاعرابت؟",
     options: [
-      { id: "opt1", text: "مرحباً / سلام (Bienvenue / Hello)", textAr: "مرحباً / سلام (التحية الرسمية)" },
-      { id: "opt2", text: "شكراً جزيلاً (Tanemmirt)", textAr: "شكراً جزيلاً" },
-      { id: "opt3", text: "إلى اللقاء (Ar tufat)", textAr: "إلى اللقاء" },
-      { id: "opt4", text: "صباح الخير (Tafsut)", textAr: "صباح الخير" }
+      { id: "opt1", text: "مرحباً / سلام (Bienvenue / Hello)", textAr: "التحية الرسمية بالأمازيغية", pronunciationAr: "أزول" },
+      { id: "opt2", text: "شكراً جزيلاً (Tanemmirt)", textAr: "كلمة الشكر بالأمازيغية", pronunciationAr: "تانمّيرت" },
+      { id: "opt3", text: "إلى اللقاء (Ar tufat)", textAr: "عبارة الوداع بالأمازيغية", pronunciationAr: "أر توفات" },
+      { id: "opt4", text: "صباح الخير (Tafsut)", textAr: "كلمة تعني الربيع", pronunciationAr: "تافسوت" }
     ],
     correctAnswer: "opt1",
     glossary: [
-      { word: "ⴰⵣⵓⵍ (Azul)", meaning: "مرحباً / سلام" },
-      { word: "ⵜⴰⵏⴻⵎⵎⵉⵔⵜ (Tanemmirt)", meaning: "شكراً" },
-      { word: "ⴰⵎⵓⵙⵏⴰⵡ (Amusnaw)", meaning: "عالم / عبقري" },
-      { word: "ⵜⴰⵎⵓⵔⵜ (Tamurt)", meaning: "وطن / أرض" }
+      { word: "ⴰⵣⵓⵍ (Azul)", meaning: "مرحباً / سلام", pronunciationAr: "أزول" },
+      { word: "ⵜⴰⵏⴻⵎⵎⵉⵔⵜ (Tanemmirt)", meaning: "شكراً", pronunciationAr: "تانمّيرت" },
+      { word: "ⴰⵎⵓⵙⵏⴰⵡ (Amusnaw)", meaning: "عالم / عبقري", pronunciationAr: "أموسناو" },
+      { word: "ⵜⴰⵎⵓⵔⵜ (Tamurt)", meaning: "وطن / أرض", pronunciationAr: "تامورت" }
     ],
     hint: "Azul هي أول كلمة نقولها عند لقاء الأصدقاء في الصباح! / إنها كلمة التحية والترحيب.",
     explanation: "كلمة « ⴰⵣⵓⵍ » (Azul) هي كلمة التحية والسلام في اللغة الأمازيغية وتعني: مرحباً أو سلام. أما كلمة الشكر فهي « ⵜⴰⵏⴻⵎⵎⵉⵔⵜ » (Tanemmirt)."
@@ -487,17 +494,18 @@ window.ACADEMY_QUIZZES = [
     lang: "ber",
     question: "Qqen yal awal s unamek-is s tɛrabt :",
     questionAr: "اربط كل كلمة أمازيغية مكتوبة بالتيفيناغ بمعناها باللغة العربية:",
+    pronunciationAr: "قّن يال أوال سْ أوناميك-يس سْ تاعرابت:",
     pairs: [
-      { left: "ⵜⵉⵏⵎⴻⵍ (Tinmel)", right: "المدرسة (L'école)" },
-      { left: "ⴰⴷⵍⵉⵙ (Adlis)", right: "الكتاب (Le livre)" },
-      { left: "ⴰⵙⵍⵎⴰⴷ (Aselmad)", right: "المعلم (L'enseignant)" },
-      { left: "ⵜⴰⵎⵓⵔⵜ (Tamurt)", right: "الوطن والبلد (La patrie)" }
+      { left: "ⵜⵉⵏⵎⴻⵍ (Tinmel)", leftAr: "المدرسة", leftPronAr: "تينمِل", right: "المدرسة (L'école)", rightAr: "المدرسة", rightPronAr: "ليكول" },
+      { left: "ⴰⴷⵍⵉⵙ (Adlis)", leftAr: "الكتاب", leftPronAr: "أدليس", right: "الكتاب (Le livre)", rightAr: "الكتاب", rightPronAr: "لو ليفر" },
+      { left: "ⴰⵙⵍⵎⴰⴷ (Aselmad)", leftAr: "المعلم", leftPronAr: "أسلماد", right: "المعلم (L'enseignant)", rightAr: "المعلم", rightPronAr: "لونسينيون" },
+      { left: "ⵜⴰⵎⵓⵔⵜ (Tamurt)", leftAr: "الوطن والبلد", leftPronAr: "تامورت", right: "الوطن والبلد (La patrie)", rightAr: "الوطن والبلد", rightPronAr: "لا باتري" }
     ],
     glossary: [
-      { word: "Tinmel", meaning: "مدرسة" },
-      { word: "Adlis", meaning: "كتاب" },
-      { word: "Aselmad", meaning: "معلم" },
-      { word: "Tamurt", meaning: "الوطن" }
+      { word: "Tinmel", meaning: "مدرسة", pronunciationAr: "تينمِل" },
+      { word: "Adlis", meaning: "كتاب", pronunciationAr: "أدليس" },
+      { word: "Aselmad", meaning: "معلم", pronunciationAr: "أسلماد" },
+      { word: "Tamurt", meaning: "الوطن", pronunciationAr: "تامورت" }
     ],
     hint: "Aselmad هو الأستاذ، و Tinmel هي المدرسة، و Adlis هو الكتاب.",
     explanation: "Tinmel هي المدرسة، Adlis هو الكتاب المدرسي، Aselmad هو المعلم، و Tamurt هي الوطن الحبيب (الجزائر 🇩🇿)."

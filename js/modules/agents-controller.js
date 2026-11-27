@@ -172,46 +172,46 @@ class AgentsController {
       <div class="agents-hub-header">
         <button class="btn btn-secondary btn-sm" onclick="window.appRouter.showView('dashboard')">⬅ العودة للرئيسية</button>
         <div class="agents-hub-title-wrap">
-          <h2>🤖 وكلاء التعلم الذكي الأربعة</h2>
-          <p>منظومة تعليمية متكاملة مبنية على أبحاث تقليل الحمل المعرفي، الحوار السقراطي، والتعلم التكيّفي</p>
+          <h2>✨ طرق الفهم والتعلم التفاعلي</h2>
+          <p>وسائل تعليمية متنوعة لمساعدتك على فهم الدروس بسهولة ومتعة وبأسلوب يناسب مستواك</p>
         </div>
       </div>
 
       <div class="agents-grid-cards">
         <div class="agent-feature-card card-story">
           <div class="agent-card-icon">📖</div>
-          <h3>1. وكيل التبسيط والسرد القصصي</h3>
-          <p>يحوّل المفاهيم العلمية الصعبة إلى قصص قصيرة وتشبيهات من حياتك اليومية لتسهيل الفهم وتقليل الحمل المعرفي.</p>
-          <div class="agent-card-tag">تقليل الحمل المعرفي</div>
+          <h3>1. الشرح بالقصص والأمثلة</h3>
+          <p>يحوّل المفاهيم العلمية الصعبة إلى قصص قصيرة وتشبيهات من حياتك اليومية لتسهيل الفهم وتبسيط المعلومة.</p>
+          <div class="agent-card-tag">تبسيط المفاهيم</div>
         </div>
 
         <div class="agent-feature-card card-socratic">
           <div class="agent-card-icon">🤔</div>
-          <h3>2. وكيل الحوار السقراطي الصبور</h3>
+          <h3>2. الحوار التوجيهي الصبور</h3>
           <p>لا يعطيك الإجابة جاهزة، بل يطرح أسئلة صغيرة متدرجة وتلميحات مشجعة خطوة بخطوة حتى تكتشف الحل بنفسك.</p>
-          <div class="agent-card-tag">نظرية بلوم 2-Sigma</div>
+          <div class="agent-card-tag">التعلّم خطوة بخطوة</div>
         </div>
 
         <div class="agent-feature-card card-visual">
           <div class="agent-card-icon">🎨</div>
-          <h3>3. وكيل التوليد البصري والتفاعلي</h3>
+          <h3>3. السبورة البصرية والرسوم</h3>
           <p>يرسم لك المفاهيم عبر سبورة بصرية ورسوم توضيحية ملونة (مثل دورة الماء، القلب، الكسور، الضرب، والتركيب الضوئي).</p>
-          <div class="agent-card-tag">السبورة البيضاء التفاعلية</div>
+          <div class="agent-card-tag">التعلّم البصري</div>
         </div>
 
         <div class="agent-feature-card card-adaptive">
           <div class="agent-card-icon">📊</div>
-          <h3>4. وكيل التقييم والتكيّف</h3>
-          <p>يراقب سرعة إجابتك وأخطاءك، ويضبط صعوبة الأسئلة تلقائياً مع نظام التكرار المتباعد (SM-2) لترسيخ المعلومات.</p>
+          <h3>4. التقييم والمراجعة الذكية</h3>
+          <p>يراقب سرعة إجابتك وأخطاءك، ويضبط صعوبة الأسئلة تلقائياً مع نظام المراجعة المتباعدة لترسيخ المعلومات.</p>
           <div class="agent-card-tag">الدقة: ${accuracy} | للمراجعة: ${srCount}</div>
         </div>
       </div>
 
       <div class="agents-playground-box">
-        <h3>🧪 جرّب الوكلاء الآن مباشرة</h3>
+        <h3>🧪 جرّب أدوات الشرح التفاعلي الآن</h3>
         <div class="agents-playground-controls">
           <input type="text" id="agents-hub-input" class="agents-hub-input" placeholder="اكتب أي مفهوم أو سؤال (مثال: دورة الماء، الكسور، القلب، الضرب)..." value="دورة الماء" />
-          <button class="btn btn-outline" id="btn-agents-voice" onclick="window.AgentsController.startVoiceInput()" title="تحدث بصوتك (مستوحى من Aule)">
+          <button class="btn btn-outline" id="btn-agents-voice" onclick="window.AgentsController.startVoiceInput()" title="تحدث بصوتك">
             🎤 تحدث بصوتك
           </button>
         </div>
@@ -244,10 +244,10 @@ class AgentsController {
     if (window.soundCtrl) window.soundCtrl.playClick();
 
     if (type === 'story') {
-      output.innerHTML = '<div class="agent-loading">⏳ وكيل القصص يكتب لك قصة بسيطة...</div>';
+      output.innerHTML = '<div class="agent-loading">⏳ جارٍ كتابة قصة بسيطة وممتعة...</div>';
       output.innerHTML = await window.StorytellerAgent.simplify(topic, 'science', '');
     } else if (type === 'visual') {
-      output.innerHTML = '<div class="agent-loading">⏳ وكيل السبورة يرسم لك الشكل التوضيحي...</div>';
+      output.innerHTML = '<div class="agent-loading">⏳ جارٍ رسم الشكل التوضيحي...</div>';
       output.innerHTML = await window.VisualAgent.visualize(topic, 'science', '');
     } else if (type === 'socratic') {
       window.SocraticAgent.startSession(topic, 'عام', '');
