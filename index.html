@@ -44,6 +44,9 @@
           <button class="nav-link" id="nav-lab" onclick="window.appRouter.showView('lab')">
             <span>🧠</span> <span id="txt-nav-lab">مختبر العقول</span>
           </button>
+          <button class="nav-link" id="nav-agents" onclick="window.appRouter.showView('agents')">
+            <span>🤖</span> <span id="txt-nav-agents">الوكلاء الأذكياء</span>
+          </button>
           <button class="nav-link" id="nav-parent" onclick="window.appRouter.showView('parent')">
             <span>👨‍👧‍👦</span> <span id="txt-nav-parent">لوحة ولي الأمر</span>
           </button>
@@ -154,6 +157,13 @@
         </div>
       </section>
 
+      <!-- 8. واجهة وكلاء التعلم الذكي الأربعة -->
+      <section class="view-container" id="view-agents">
+        <div id="agents-view-content">
+          <!-- Dynamically populated by app.js via AgentsController -->
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -182,6 +192,45 @@
     <div class="teacher-messages-list" id="teacher-messages-list">
       <!-- Chat bubbles -->
     </div>
+
+    <!-- أدوات الوكلاء الأربعة داخل drawer الأستاذ -->
+    <div class="teacher-agents-toolbar" id="teacher-agents-toolbar">
+      <div class="agents-toolbar-label">🤖 وكلاء التعلم الذكي:</div>
+      <div class="agents-toolbar-btns">
+        <button class="btn-agent-toolbar btn-storyteller-toolbar" id="btn-agent-story"
+          title="وكيل القصص: يشرح لك بقصة بسيطة"
+          onclick="window.AgentsController.triggerStoryteller()">
+          📖 قصة بسيطة
+        </button>
+        <button class="btn-agent-toolbar btn-socratic-toolbar" id="btn-agent-socratic"
+          title="المعلم الصبور: يساعدك بأسئلة توجيهية"
+          onclick="window.AgentsController.toggleSocratic()">
+          🤔 المعلم الصبور
+        </button>
+        <button class="btn-agent-toolbar btn-visual-toolbar" id="btn-agent-visual"
+          title="وكيل البصري: يرسم لك شرحاً توضيحياً"
+          onclick="window.AgentsController.triggerVisual()">
+          🎨 شرح بصري
+        </button>
+        <button class="btn-agent-toolbar btn-adaptive-toolbar" id="btn-agent-adaptive"
+          title="التقييم الذكي: سؤال مناسب لمستواك"
+          onclick="window.AgentsController.triggerAdaptive()">
+          📊 سؤال متكيّف
+        </button>
+      </div>
+    </div>
+
+    <!-- منطقة عرض ردود الوكلاء -->
+    <div class="agent-output-area" id="agent-output-area" style="display:none;">
+      <div class="agent-output-header">
+        <span id="agent-output-label">نتيجة الوكيل</span>
+        <button class="btn-close-agent-output" onclick="document.getElementById('agent-output-area').style.display='none'">✕</button>
+      </div>
+      <div id="agent-output-content"></div>
+    </div>
+
+    <!-- واجهة الحوار السقراطي (مخفية حتى يفعّلها المستخدم) -->
+    <div id="socratic-container" style="display:none;"></div>
 
     <div class="teacher-drawer-input-row">
       <input type="text" id="teacher-input" class="teacher-input" placeholder="اكتب سؤالك هنا للأستاذ نبيه..." onkeydown="if(event.key==='Enter') window.smartTeacher.handleUserQuestion()" />
@@ -242,6 +291,13 @@
   <script src="js/modules/teacher.js"></script>
   <script src="js/modules/parent.js"></script>
   <script src="js/modules/lab.js"></script>
+
+  <!-- وكلاء الذكاء الاصطناعي التعليمية الأربعة -->
+  <script src="js/modules/agent-storyteller.js"></script>
+  <script src="js/modules/agent-socratic.js"></script>
+  <script src="js/modules/agent-visual.js"></script>
+  <script src="js/modules/agent-adaptive.js"></script>
+  <script src="js/modules/agents-controller.js"></script>
 
   <!-- منسق التطبيق والتهيئة -->
   <script src="js/app.js"></script>
